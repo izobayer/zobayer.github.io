@@ -111,6 +111,17 @@
     $('#dialog-title').textContent = album.title;
     $('#dialog-meta').textContent = album.meta;
     $('#dialog-detail').textContent = album.detail;
+    const coverage = $('#album-coverage');
+    coverage.replaceChildren();
+    coverage.hidden = !album.coverage;
+    if (album.coverage) {
+      const link = document.createElement('a');
+      link.href = album.coverage.url;
+      link.textContent = album.coverage.label;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      coverage.append(link);
+    }
     thumbs.replaceChildren();
     album.images.forEach((photo, index) => {
       const button = document.createElement('button');
